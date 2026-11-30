@@ -3,6 +3,12 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.12.6] - 2026-11-30
+
+### Fixed
+- Read mode on desktop: the pinned top bar sat 32px below the top of the screen for every visitor. WordPress defines its admin-bar height even when no admin bar is shown, and the theme used that value. The bar now leaves room only when the admin bar is actually on the page (logged in), and is flush with the top otherwise.
+- Read mode: on devices set to reduce motion (for example Windows with "Animation effects" off), switching read mode had no transition at all. These devices now get a calmer version of the tear: the ragged edge appears and the page slides down a little while fading, without tilting or falling.
+
 ## [2.12.5] - 2026-11-21
 
 ### Fixed
