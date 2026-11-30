@@ -1103,8 +1103,8 @@
 		}
 		function toggle() {
 			var next = !isOn();
-			var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			if (!doc.startViewTransition || calm) { apply(next); return; }
+			// Reduced-motion devices still get the tear, in a calmer form (see cb-tear-calm in the CSS).
+			if (!doc.startViewTransition) { apply(next); return; }
 			tearShape();
 			root.classList.add('cb-tearing');
 			var tr = doc.startViewTransition(function () { apply(next); });
