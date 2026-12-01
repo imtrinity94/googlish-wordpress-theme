@@ -3,6 +3,12 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.13.0] - 2026-12-01
+
+### Added
+- "NEW" pill for content added to a post that's already published: `<span class="cb-new" data-until="YYYY-MM-DD">NEW</span>`, usually at the end of a heading. It hides itself after the `data-until` date: the server leaves it out of the page, and the browser removes it too in case the page came from a cache. Without `data-until` it stays until removed. Quiet style in the accent colours, light and dark, no animation; hidden when printing.
+- The table of contents shows a small pill next to a heading that has one. The heading's link anchor ignores the pill, so `#links` don't change when it expires.
+
 ## [2.12.6] - 2026-11-30
 
 ### Fixed

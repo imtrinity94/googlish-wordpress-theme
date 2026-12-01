@@ -240,13 +240,26 @@
 		return s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 60) || 'section';
 	}
 
+	/* "NEW" pills past their data-until date (the server drops these too; this covers cached pages). */
+	function expireNewPills() {
+		var now = new Date();
+		var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+		Array.prototype.forEach.call(doc.querySelectorAll('.cb-new[data-until]'), function (n) {
+			var until = n.getAttribute('data-until');
+			if (/^\d{4}-\d{2}-\d{2}$/.test(until) && until < today) { n.parentNode.removeChild(n); }
+		});
+	}
+
 	function collectHeadings(prose) {
+		expireNewPills();
 		var all = prose.querySelectorAll('h1, h2, h3');
 		var used = {};
 		var list = [];
 		Array.prototype.forEach.call(all, function (h) {
 			if (h.closest('.cb-tabs, .cb-feedback, .cb-download, .cb-compare, [class*="is-style-cb-"], .wp-block-kevinbatdorf-code-block-pro, .sharedaddy, .jp-relatedposts, .sd-block, [class*="wp-block-jetpack-"], .jetpack-likes-widget-wrapper')) { return; }
-			var text = h.textContent.trim();
+			var plain = h.cloneNode(true);
+			Array.prototype.forEach.call(plain.querySelectorAll('.cb-new'), function (n) { n.parentNode.removeChild(n); });
+			var text = plain.textContent.trim();
 			if (!text) { return; }
 			if (!h.id) {
 				var base = slugify(text);
@@ -282,7 +295,16 @@
 			var clone = h.cloneNode(true);
 			var anchor = clone.querySelector('.cb-anchor');
 			if (anchor) { anchor.parentNode.removeChild(anchor); }
+			var pill = clone.querySelector('.cb-new');
+			Array.prototype.forEach.call(clone.querySelectorAll('.cb-new'), function (n) { n.parentNode.removeChild(n); });
 			a.textContent = clone.textContent.trim();
+			if (pill) {
+				var dot = doc.createElement('span');
+				dot.className = 'cb-new cb-new--toc';
+				dot.textContent = pill.textContent.trim() || 'NEW';
+				a.appendChild(doc.createTextNode(' '));
+				a.appendChild(dot);
+			}
 			a.setAttribute('data-target', h.id);
 			li.appendChild(a);
 			ol.appendChild(li);

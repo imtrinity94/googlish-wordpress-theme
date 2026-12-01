@@ -364,6 +364,19 @@ Select any **Paragraph** or **Group**, open **Styles** in the block settings, an
 
 Older posts that used the classes `note`, `tip`, `important`, `caution`, `warning` or `critical` on a paragraph are styled as callouts automatically.
 
+### "NEW" pill for added content
+
+When you add a section to a post that's already published, mark it so returning readers spot it. Select the heading, choose **⋮ → Edit as HTML**, and add this at the end of the heading text:
+
+```html
+<span class="cb-new" data-until="2026-12-31">NEW</span>
+```
+
+- `data-until` is the last day the pill shows (site time zone). After that date it's left out of the page automatically, so you don't need to edit the post again. About 30 days after the change works well.
+- Leave `data-until` out to keep the pill until you remove it yourself.
+- The table of contents shows a small pill next to that entry. The heading's `#` link stays the same with or without the pill, so shared links keep working.
+- It works in any paragraph or list item too, but headings are where readers look for it.
+
 ### Ready-made patterns
 
 Open the inserter (**+**) → **Patterns**:

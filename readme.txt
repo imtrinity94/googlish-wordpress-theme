@@ -1,5 +1,5 @@
 === Googlish ===
-Version: 2.12.6
+Version: 2.13.0
 Author: Mayank Goyal
 Requires at least: 6.5
 Requires PHP: 7.4
@@ -44,6 +44,13 @@ The language is detected automatically. To set it, or show a file name, add CSS 
 
 Tabs (like Console / gcloud / API in Google Cloud docs): insert the "Tabs: same task, different tools" pattern.
 Each tab is a group with class cb-tab whose first paragraph (class cb-tab__label) is the tab name.
+
+== NEW pill ==
+
+Mark content added to a published post: switch the heading to "Edit as HTML" and add
+    <span class="cb-new" data-until="2026-12-31">NEW</span>
+The pill hides itself after the data-until date (no need to edit the post again). Leave data-until out to keep it until you remove it.
+The table of contents shows a small pill too, and the heading's link anchor doesn't change when the pill goes.
 
 == Callouts ==
 

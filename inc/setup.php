@@ -227,3 +227,33 @@ function cb_site_name_labels( $html, $block ) {
 	return $html;
 }
 add_filter( 'render_block', 'cb_site_name_labels', 10, 2 );
+
+/**
+ * "NEW" pill for content added to an already published post.
+ *
+ * Markup: <span class="cb-new" data-until="2026-12-31">NEW</span>, usually at the end of a heading.
+ * Once the date in data-until has passed (site time zone) the pill is left out of the page, so it
+ * expires on its own without editing the post. A pill without data-until stays until removed.
+ * theme.js does the same check in the browser, for pages served from a cache.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $block Block.
+ * @return string
+ */
+function cb_expire_new_pills( $html, $block ) {
+	if ( false === strpos( $html, 'cb-new' ) ) {
+		return $html;
+	}
+	$today = wp_date( 'Y-m-d' );
+	return preg_replace_callback(
+		'#\s*<span\b[^>]*\bclass="[^"]*\bcb-new\b[^"]*"[^>]*>.*?</span>#is',
+		function ( $m ) use ( $today ) {
+			if ( preg_match( '/\bdata-until="(\d{4}-\d{2}-\d{2})"/', $m[0], $d ) && $d[1] < $today ) {
+				return '';
+			}
+			return $m[0];
+		},
+		$html
+	);
+}
+add_filter( 'render_block', 'cb_expire_new_pills', 20, 2 );
