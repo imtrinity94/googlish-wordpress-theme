@@ -1081,13 +1081,15 @@
 				if (on) {
 					if (largest(img) < 900 || img.closest('.cb-code')) { return; }
 					if (!img.hasAttribute('data-cb-sizes')) { img.setAttribute('data-cb-sizes', img.getAttribute('sizes') || ''); }
-					if (img.getAttribute('srcset')) { img.setAttribute('sizes', '90vw'); }
+					if (img.getAttribute('srcset')) { img.setAttribute('sizes', '(max-width: 700px) 90vw, min(68vw, 1100px)'); }
+					img.style.setProperty('--cb-natural', largest(img) + 'px');
 					img.classList.add('cb-read-wide');
 				} else if (img.hasAttribute('data-cb-sizes')) {
 					var sz = img.getAttribute('data-cb-sizes');
 					if (sz) { img.setAttribute('sizes', sz); } else { img.removeAttribute('sizes'); }
 					img.removeAttribute('data-cb-sizes');
 					img.classList.remove('cb-read-wide');
+					img.style.removeProperty('--cb-natural');
 				}
 			});
 		}
