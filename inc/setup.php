@@ -78,6 +78,7 @@ function cb_enqueue_assets() {
 				'zoomOut'    => __( 'Zoom out', 'cloudblogger' ),
 				'zoomFit'    => __( 'Fit to screen', 'cloudblogger' ),
 				'readMode'   => __( 'Read mode', 'cloudblogger' ),
+				'pageN'      => __( 'Page', 'cloudblogger' ),
 				'exitReadMode' => __( 'Leave read mode', 'cloudblogger' ),
 				'readSettings' => __( 'Text and background', 'cloudblogger' ),
 				'textSize'   => __( 'Text size', 'cloudblogger' ),

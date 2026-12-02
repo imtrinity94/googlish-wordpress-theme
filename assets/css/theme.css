@@ -1369,3 +1369,28 @@ body { overflow-x: clip; }
 h1 .cb-new, h2 .cb-new, h3 .cb-new { font-size: max(.62rem, .34em); }
 .cb-new--toc { margin-left: .35em; padding: .22em .5em; font-size: .56rem; vertical-align: .15em; }
 @media print { .cb-new { display: none; } }
+
+/* ---------------- Home: compact author strip (the full author block, reduced to photo, name, role and links) ---------------- */
+.cb-author-compact .cb-author-band { padding: 1rem 1.25rem !important; border-radius: 20px; }
+.cb-author-compact .cb-author-band__grid { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; text-align: left; }
+.cb-author-compact :is(.cb-portrait, .cb-avatar-ring) { width: 64px; height: 64px; aspect-ratio: 1; padding: 3px; margin: 0; border-radius: 50%; box-shadow: none; }
+.cb-author-compact :is(.cb-portrait, .cb-avatar-ring)::before { animation: none; }
+.cb-author-compact .cb-portrait::after { display: none; }
+.cb-author-compact :is(.cb-portrait, .cb-avatar-ring) img { border-radius: 50%; border-width: 3px; object-position: 50% 22%; }
+.cb-author-compact .cb-author-band__grid > .wp-block-group { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kicker links" "name links" "role links"; column-gap: 1.25rem; align-items: center; }
+.cb-author-compact .cb-author-band__kicker { grid-area: kicker; font-size: .8125rem; }
+.cb-author-compact .cb-author-band h2 { grid-area: name; font-size: 1.25rem; margin: 0; letter-spacing: -.01em; }
+.cb-author-compact .cb-author-band__role { grid-area: role; margin: .1rem 0 0; font-size: .9375rem; }
+.cb-author-compact .cb-social-row { grid-area: links; margin: 0; gap: .4rem; flex-wrap: nowrap; }
+/* Links as icon buttons; the text stays for screen readers. */
+.cb-author-compact .cb-social-row a { font-size: 0; gap: 0; width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 999px; }
+.cb-author-compact .cb-social-row svg { width: 18px; height: 18px; }
+.cb-author-compact :is(.cb-author-band__bio, .cb-stats, .wp-block-cloudblogger-site-stats, .cb-badges-row) { display: none !important; }
+@media (max-width: 640px) {
+	.cb-author-compact .cb-author-band__grid { grid-template-columns: auto minmax(0, 1fr); }
+	.cb-author-compact .cb-author-band__grid > .wp-block-group { grid-template-columns: 1fr; grid-template-areas: "kicker" "name" "role" "links"; }
+	.cb-author-compact .cb-social-row { margin-top: .6rem; flex-wrap: wrap; }
+	.cb-author-compact :is(.cb-portrait, .cb-avatar-ring) { width: 56px; height: 56px; align-self: start; }
+}
+/* Numbered pages: the list being swapped dims briefly. */
+.wp-block-query.is-paging .wp-block-post-template { opacity: .45; transition: opacity .15s ease; }

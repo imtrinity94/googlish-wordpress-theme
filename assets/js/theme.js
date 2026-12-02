@@ -674,86 +674,87 @@
 	}
 
 	/* ---------------- "More from the blog": hide the post you're reading ---------------- */
-	/* ---------------- Load more: next page of a post list appears in place, no page reload ---------------- */
-	function initLoadMore() {
-		if (!window.fetch || !window.DOMParser) { return; }
-		Array.prototype.forEach.call(doc.querySelectorAll('.wp-block-query'), function (query) {
-			var pager = query.querySelector('.wp-block-query-pagination');
-			var list = query.querySelector('.wp-block-post-template');
-			var next = pager && pager.querySelector('.wp-block-query-pagination-next');
-			if (!pager || !list || !next) { return; }
-			var nextUrl = next.href;
-			var key = (nextUrl.match(/[?&](query-\d+-page)=/) || [])[1] || '';
+	/* ---------------- Numbered pages: a post list's pages swap in place, no page reload ----------------
+	   The pager (Previous, 1 2 3 …, Next) stays in the HTML as normal links, so search engines and visitors
+	   without JavaScript get ordinary pages. With JavaScript, a click fetches that page, swaps in its posts
+	   and its pager, updates the address (so Back works) and scrolls to the top of the list. */
+	function initPager() {
+		if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) { return; }
+		var queries = Array.prototype.slice.call(doc.querySelectorAll('.wp-block-query'));
+		var paged = queries.filter(function (q) { return q.querySelector('.wp-block-query-pagination a') && q.querySelector('.wp-block-post-template'); });
+		if (!paged.length) { return; }
+		var live = doc.createElement('p');
+		live.className = 'screen-reader-text';
+		live.setAttribute('aria-live', 'polite');
+		doc.body.appendChild(live);
+		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-			var wrap = doc.createElement('div');
-			wrap.className = 'cb-loadmore';
-			var btn = doc.createElement('button');
-			btn.type = 'button';
-			btn.className = 'cb-loadmore__btn';
-			btn.textContent = t('loadMore', 'Load more');
-			var status = doc.createElement('p');
-			status.className = 'cb-loadmore__status';
-			status.setAttribute('aria-live', 'polite');
-			wrap.appendChild(btn);
-			wrap.appendChild(status);
-			pager.parentNode.insertBefore(wrap, pager);
-			pager.classList.add('cb-pager-hidden');
-
-			function findList(d) {
-				var queries = d.querySelectorAll('.wp-block-query');
-				for (var i = 0; i < queries.length; i++) {
-					var n = queries[i].querySelector('.wp-block-query-pagination a');
-					if (!key || (n && n.href.indexOf(key) !== -1)) {
-						var l = queries[i].querySelector('.wp-block-post-template');
-						if (l) { return { list: l, query: queries[i] }; }
-					}
+		function keyOf(query) {
+			var a = query.querySelector('.wp-block-query-pagination a');
+			return a ? ((a.href.match(/[?&](query-\d+-page)=/) || [])[1] || '') : '';
+		}
+		// The same list in a fetched page: matched by its query-N-page key, else by position.
+		function findQuery(d, query) {
+			var key = keyOf(query);
+			var all = Array.prototype.slice.call(d.querySelectorAll('.wp-block-query'));
+			if (key) {
+				for (var i = 0; i < all.length; i++) {
+					var a = all[i].querySelector('.wp-block-query-pagination a');
+					if (a && a.href.indexOf(key) !== -1 && all[i].querySelector('.wp-block-post-template')) { return all[i]; }
 				}
-				var all = d.querySelectorAll('.wp-block-query');
-				var idx = Array.prototype.indexOf.call(doc.querySelectorAll('.wp-block-query'), query);
-				return all[idx] ? { list: all[idx].querySelector('.wp-block-post-template'), query: all[idx] } : null;
 			}
-
-			btn.addEventListener('click', function () {
-				if (!nextUrl || btn.disabled) { return; }
-				btn.disabled = true;
-				btn.classList.add('is-loading');
-				btn.textContent = t('loading', 'Loading…');
-				fetch(nextUrl, { credentials: 'same-origin' })
-					.then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
-					.then(function (html) {
-						var d = new DOMParser().parseFromString(html, 'text/html');
-						var found = findList(d);
-						if (!found || !found.list) { throw new Error('no list'); }
-						var items = Array.prototype.slice.call(found.list.children);
-						var first = null;
-						items.forEach(function (li) {
-							var node = doc.importNode(li, true);
-							node.classList.add('cb-appear');
-							list.appendChild(node);
-							if (!first) { first = node; }
-						});
-						var n = found.query.querySelector('.wp-block-query-pagination-next');
-						nextUrl = n ? n.href : '';
-						status.textContent = items.length + ' ' + t('morePosts', 'more posts loaded');
-						if (first) {
-							var a = first.querySelector('a');
-							if (a) { a.focus({ preventScroll: true }); }
-						}
-						if (!nextUrl) {
-							btn.hidden = true;
-							status.textContent = t('allLoaded', 'You’ve reached the end. That’s every post.');
-						}
-					})
-					.catch(function () {
-						// Fall back to the normal page link
-						window.location.href = nextUrl;
-					})
-					.then(function () {
-						btn.disabled = false;
-						btn.classList.remove('is-loading');
-						btn.textContent = t('loadMore', 'Load more');
+			var idx = queries.indexOf(query);
+			return all[idx] && all[idx].querySelector('.wp-block-post-template') ? all[idx] : null;
+		}
+		function load(query, url, push) {
+			query.classList.add('is-paging');
+			return fetch(url, { credentials: 'same-origin' })
+				.then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+				.then(function (html) {
+					var d = new DOMParser().parseFromString(html, 'text/html');
+					var found = findQuery(d, query);
+					if (!found) { throw new Error('no list'); }
+					var list = query.querySelector('.wp-block-post-template');
+					var newList = found.querySelector('.wp-block-post-template');
+					var pager = query.querySelector('.wp-block-query-pagination');
+					var newPager = found.querySelector('.wp-block-query-pagination');
+					list.innerHTML = '';
+					Array.prototype.forEach.call(newList.children, function (li) {
+						var node = doc.importNode(li, true);
+						if (!calm) { node.classList.add('cb-appear'); }
+						list.appendChild(node);
 					});
+					if (pager && newPager) { pager.innerHTML = newPager.innerHTML; }
+					if (push) { history.pushState({ cbPager: queries.indexOf(query) }, '', url); }
+					var cur = pager && pager.querySelector('.page-numbers.current');
+					live.textContent = cur ? t('pageN', 'Page') + ' ' + cur.textContent.trim() : '';
+					// Scroll to the top of the list section, below the pinned top bar.
+					var section = query.closest('.cb-justin') || query;
+					var header = doc.querySelector('.cb-header');
+					var top = section.getBoundingClientRect().top + window.pageYOffset - (header ? header.offsetHeight : 0) - 16;
+					if (window.pageYOffset > top) { window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' }); }
+					var firstLink = list.querySelector('a');
+					if (firstLink) { firstLink.focus({ preventScroll: true }); }
+				})
+				.catch(function () { window.location.href = url; })
+				.then(function () { query.classList.remove('is-paging'); });
+		}
+		paged.forEach(function (query) {
+			query.addEventListener('click', function (e) {
+				var a = e.target.closest && e.target.closest('.wp-block-query-pagination a');
+				if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+				if (a.origin !== window.location.origin) { return; }
+				e.preventDefault();
+				load(query, a.href, true);
 			});
+		});
+		history.replaceState({ cbPager: -1 }, '', window.location.href);
+		window.addEventListener('popstate', function (e) {
+			if (!e.state || typeof e.state.cbPager !== 'number') { return; }
+			// Back/Forward: show the right page of whichever list was paged.
+			var idx = e.state.cbPager;
+			var query = idx >= 0 ? queries[idx] : null;
+			if (query) { load(query, window.location.href, false); } else { paged.forEach(function (q) { load(q, window.location.href, false); }); }
 		});
 	}
 
@@ -1240,7 +1241,7 @@
 		initFeedback();
 		initLikes();
 		initRandom();
-		initLoadMore();
+		initPager();
 		initLightbox();
 		initReadMode();
 		tidyPostEnd();
