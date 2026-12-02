@@ -688,6 +688,7 @@
 		live.setAttribute('aria-live', 'polite');
 		doc.body.appendChild(live);
 		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var touched = {};
 
 		function keyOf(query) {
 			var a = query.querySelector('.wp-block-query-pagination a');
@@ -736,7 +737,8 @@
 					var firstLink = list.querySelector('a');
 					if (firstLink) { firstLink.focus({ preventScroll: true }); }
 				})
-				.catch(function () { window.location.href = url; })
+				// A click that fails falls back to a normal page load; Back/Forward that fails leaves the page as it is.
+				.catch(function () { if (push) { window.location.href = url; } })
 				.then(function () { query.classList.remove('is-paging'); });
 		}
 		paged.forEach(function (query) {
@@ -745,6 +747,7 @@
 				if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
 				if (a.origin !== window.location.origin) { return; }
 				e.preventDefault();
+				touched[queries.indexOf(query)] = true;
 				load(query, a.href, true);
 			});
 		});
@@ -754,7 +757,8 @@
 			// Back/Forward: show the right page of whichever list was paged.
 			var idx = e.state.cbPager;
 			var query = idx >= 0 ? queries[idx] : null;
-			if (query) { load(query, window.location.href, false); } else { paged.forEach(function (q) { load(q, window.location.href, false); }); }
+			// Back to the first entry: refresh only the lists that were paged.
+			if (query) { load(query, window.location.href, false); } else { paged.forEach(function (q) { if (touched[queries.indexOf(q)]) { load(q, window.location.href, false); } }); }
 		});
 	}
 
