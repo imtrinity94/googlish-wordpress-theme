@@ -1423,3 +1423,4 @@ h1 .cb-new, h2 .cb-new, h3 .cb-new { font-size: max(.62rem, .34em); }
 
 /* Home: latest post spotlight above "Just in" */
 .cb-feature__eyebrow { margin: 0 0 .5rem !important; font-size: .8125rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--cb-accent-ink); }
+.cb-spotlight { margin-bottom: clamp(2.5rem, 5vw, 4rem) !important; }

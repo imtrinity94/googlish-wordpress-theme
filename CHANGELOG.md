@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.16.1] - 2026-12-02
+
+### Fixed
+- Home page: only 22px separated the latest post spotlight from "Just in". It now has 40–64px of space below it, depending on screen width.
+
 ## [2.16.0] - 2026-12-02
 
 ### Added
