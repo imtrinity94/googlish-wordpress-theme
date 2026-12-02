@@ -8,7 +8,7 @@ A WordPress block theme for technical blogs, styled after Google's blogs and Goo
 
 **New here? Start with the [setup guide](docs/SETUP.md) (theme + plugin, about 30 minutes), then the [writing and customisation guide](docs/GUIDE.md).**
 
-Current version: **2.15.0**. See [CHANGELOG.md](CHANGELOG.md).
+Current version: **2.15.1**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Screenshots
 
@@ -48,7 +48,7 @@ The theme runs [cloudblogger.co.in](https://cloudblogger.co.in/). Have a look at
 **Home page** (posts first, one list)
 - Just in: the latest posts, with numbered pages that swap in place without a reload.
 - Beside it: a search box, article types (your categories, with post counts) and your most-used topics (tags), with every other topic one click away under "All topics". Built from your categories and tags automatically. The same panel sits beside category, tag and archive pages. On phones each group is one row you swipe sideways.
-- About the author: a compact strip below Just in (photo, name, role, social links).
+- Meet the author, below Just in: photo, bio, live blog stats (posts, views, comments, years), social links and certifications.
 - Recent conversations: the latest reader comments, with generated mascot avatars.
 
 **Posts**

@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.15.1] - 2026-12-02
+
+### Changed
+- Home page: "Meet the author" is back in its full form (portrait, bio, blog stats, social links, certifications), still below "Just in". With the other sections gone, it no longer competes with the posts. The compact-strip styles stay in the theme: put the author pattern in a group with the class `cb-author-compact` to use them.
+
 ## [2.15.0] - 2026-12-02
 
 ### Changed
