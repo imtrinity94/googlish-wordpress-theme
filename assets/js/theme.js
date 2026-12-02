@@ -677,9 +677,9 @@
 	/* ---------------- Numbered pages: a post list's pages swap in place, no page reload ----------------
 	   The pager (Previous, 1 2 3 …, Next) stays in the HTML as normal links, so search engines and visitors
 	   without JavaScript get ordinary pages. With JavaScript, a click fetches that page, swaps in its posts
-	   and its pager, updates the address (so Back works) and scrolls to the top of the list. */
+	   and its pager, updates the address (shareable, no extra Back steps) and scrolls to the top of the list. */
 	function initPager() {
-		if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) { return; }
+		if (!window.fetch || !window.DOMParser || !window.history || !history.replaceState) { return; }
 		var queries = Array.prototype.slice.call(doc.querySelectorAll('.wp-block-query'));
 		var paged = queries.filter(function (q) { return q.querySelector('.wp-block-query-pagination a') && q.querySelector('.wp-block-post-template'); });
 		if (!paged.length) { return; }
@@ -688,7 +688,6 @@
 		live.setAttribute('aria-live', 'polite');
 		doc.body.appendChild(live);
 		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		var touched = {};
 
 		// Each list's own page parameter (query-21-page), read once from any of its pager links:
 		// "Newer posts" on page 2 points to the plain address and carries none.
@@ -716,7 +715,7 @@
 			var idx = queries.indexOf(query);
 			return all[idx] && all[idx].querySelector('.wp-block-post-template') ? all[idx] : null;
 		}
-		function load(query, url, push) {
+		function load(query, url) {
 			query.classList.add('is-paging');
 			return fetch(url, { credentials: 'same-origin' })
 				.then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
@@ -735,7 +734,9 @@
 						list.appendChild(node);
 					});
 					if (pager && newPager) { pager.innerHTML = newPager.innerHTML; }
-					if (push) { history.pushState({ cbPager: queries.indexOf(query) }, '', url); }
+					// The address follows the page shown (shareable), without adding Back steps: on this site
+					// another script reloads the page when Back lands on an address with a query string.
+					history.replaceState(history.state, '', url);
 					var cur = pager && pager.querySelector('.page-numbers.current');
 					live.textContent = cur ? t('pageN', 'Page') + ' ' + cur.textContent.trim() : '';
 					// Scroll to the top of the list section, below the pinned top bar.
@@ -746,8 +747,8 @@
 					var firstLink = list.querySelector('a');
 					if (firstLink) { firstLink.focus({ preventScroll: true }); }
 				})
-				// A click that fails falls back to a normal page load; Back/Forward that fails leaves the page as it is.
-				.catch(function () { if (push) { window.location.href = url; } })
+				// If fetching fails, fall back to a normal page load.
+				.catch(function () { window.location.href = url; })
 				.then(function () { query.classList.remove('is-paging'); });
 		}
 		paged.forEach(function (query) {
@@ -756,18 +757,8 @@
 				if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
 				if (a.origin !== window.location.origin) { return; }
 				e.preventDefault();
-				touched[queries.indexOf(query)] = true;
-				load(query, a.href, true);
+				load(query, a.href);
 			});
-		});
-		history.replaceState({ cbPager: -1 }, '', window.location.href);
-		window.addEventListener('popstate', function (e) {
-			if (!e.state || typeof e.state.cbPager !== 'number') { return; }
-			// Back/Forward: show the right page of whichever list was paged.
-			var idx = e.state.cbPager;
-			var query = idx >= 0 ? queries[idx] : null;
-			// Back to the first entry: refresh only the lists that were paged.
-			if (query) { load(query, window.location.href, false); } else { paged.forEach(function (q) { if (touched[queries.indexOf(q)]) { load(q, window.location.href, false); } }); }
 		});
 	}
 
