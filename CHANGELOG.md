@@ -3,6 +3,14 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.16.2] - 2026-12-02
+
+### Fixed
+- Latest post spotlight: the text side was locked to the banner's height and cut off anything taller, so the "Read the post" button was clipped at the bottom. The category pill is no longer shown there (the "Latest post" label replaces it), and the text side can grow instead of cutting off its content.
+
+### Changed
+- The side panel beside post lists (search, Article type, Topics) no longer shows the browser's grey scrollbar. It is hidden until you hover the panel, then thin and rounded in the theme's colours.
+
 ## [2.16.1] - 2026-12-02
 
 ### Fixed
