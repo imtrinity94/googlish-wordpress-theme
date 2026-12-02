@@ -3,6 +3,14 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.17.0] - 2026-12-02
+
+### Added
+- "NEW" pill for links in the top menu (`.cb-new--nav`), in the accent gradient. A soft light sweeps across it three times after the page loads and once each time the link is hovered, then it stays still; no movement for readers who ask their device for reduced motion. It hides itself after its `data-until` date like the other NEW pills. Googlish Personal 1.0.3 adds it to a menu item with `"new_until": "YYYY-MM-DD"` in `nav`.
+
+### Changed
+- Bundled Googlish Personal plugin (generic copy) updated to 1.0.3.
+
 ## [2.16.3] - 2026-12-02
 
 ### Changed

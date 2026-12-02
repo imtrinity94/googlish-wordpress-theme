@@ -63,6 +63,8 @@ All your content lives in `googlish-personal/data/profile.json`. Edit it before 
 
 Keep it to about five short links. Under 1100px wide they collapse into a menu icon automatically.
 
+To flag a new section, add `"new_until": "2026-12-31"` to a link: a small "NEW" pill with a soft shine shows after it until that date, then disappears by itself. `"new_label"` changes the text.
+
 ### `author`: the "Meet the author" section at the top of the home page
 
 | Field | What to put |

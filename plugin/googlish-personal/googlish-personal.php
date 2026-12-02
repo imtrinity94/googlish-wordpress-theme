@@ -3,7 +3,7 @@
  * Plugin Name:       Googlish Personal
  * Plugin URI:        https://github.com/imtrinity94/googlish-wordpress-theme
  * Description:       Makes the Googlish theme yours: your name, photo, bio, social links, badges, tools, header and footer, kept outside the theme so theme updates never touch them. All content lives in data/profile.json.
- * Version:           1.0.1
+ * Version:           1.0.3
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Mayank Goyal
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GOOGLISH_PERSONAL_VERSION', '1.0.1' );
+define( 'GOOGLISH_PERSONAL_VERSION', '1.0.3' );
 define( 'GOOGLISH_PERSONAL_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once GOOGLISH_PERSONAL_DIR . 'inc/markup.php';

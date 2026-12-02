@@ -1,5 +1,5 @@
 === Googlish Personal ===
-Version: 1.0.1
+Version: 1.0.3
 Author: Mayank Goyal
 Requires at least: 6.5
 Requires PHP: 7.4

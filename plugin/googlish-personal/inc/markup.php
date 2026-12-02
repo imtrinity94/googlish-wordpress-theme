@@ -60,8 +60,13 @@ function googlish_personal_header( $d ) {
 	$search = ! empty( $site['search_placeholder'] ) ? $site['search_placeholder'] : sprintf( 'Search %s', get_bloginfo( 'name' ) );
 	$nav    = '';
 	foreach ( ( isset( $d['nav'] ) ? $d['nav'] : array() ) as $item ) {
+		$label = $item['label'];
+		// Optional "NEW" pill after the label until a date: "new_until": "YYYY-MM-DD". The theme styles it and hides it after that date.
+		if ( ! empty( $item['new_until'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $item['new_until'] ) && strtotime( $item['new_until'] . ' 23:59:59' ) >= time() ) {
+			$label = esc_html( $label ) . '<span class="cb-new cb-new--nav" data-until="' . esc_attr( $item['new_until'] ) . '">' . esc_html( ! empty( $item['new_label'] ) ? $item['new_label'] : 'New' ) . '</span>';
+		}
 		$a = array(
-			'label' => $item['label'],
+			'label' => $label,
 			'url'   => $item['url'],
 			'kind'  => 'custom',
 		);
