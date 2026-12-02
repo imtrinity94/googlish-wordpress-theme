@@ -449,6 +449,72 @@ function cb_render_must_read( $attrs ) {
  * @param WP_Block|null $block   Block.
  * @return string
  */
+/**
+ * Topics filter: a search box, the site's article types (categories) and its most-used tags, with
+ * the rest of the tags behind "All topics". Built from WordPress, so new categories and tags appear on their own.
+ *
+ * @param array $attrs Block attributes: tags (how many tags to show before "All topics").
+ * @return string
+ */
+function cb_render_topic_filter( $attrs ) {
+	$max     = isset( $attrs['tags'] ) ? max( 0, (int) $attrs['tags'] ) : 14;
+	$current = get_queried_object();
+	$cur_id  = ( is_category() || is_tag() ) && $current ? (int) $current->term_id : 0;
+	$home    = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
+
+	$chip = function ( $term ) use ( $cur_id ) {
+		$link = get_term_link( $term );
+		if ( is_wp_error( $link ) ) {
+			return '';
+		}
+		return '<a href="' . esc_url( $link ) . '"' . ( $cur_id === (int) $term->term_id ? ' aria-current="page"' : '' ) . '>' . esc_html( $term->name ) . '<span class="cb-chips__n">' . (int) $term->count . '</span></a>';
+	};
+
+	$cats = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
+	$tags = get_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC' ) );
+	$cats = is_wp_error( $cats ) ? array() : $cats;
+	$tags = is_wp_error( $tags ) ? array() : $tags;
+
+	$uid  = wp_unique_id( 'cb-topics-' );
+	$out  = '<div class="cb-topics">';
+	$out .= '<form class="cb-topics__search" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '"><label class="screen-reader-text" for="' . esc_attr( $uid ) . '">' . esc_html__( 'Search posts', 'cloudblogger' ) . '</label>';
+	$out .= '<input type="search" id="' . esc_attr( $uid ) . '" name="s" placeholder="' . esc_attr__( 'Search posts', 'cloudblogger' ) . '" value="' . esc_attr( get_search_query() ) . '"></form>';
+
+	if ( $cats ) {
+		$out .= '<p class="cb-topics__label">' . esc_html__( 'Article type', 'cloudblogger' ) . '</p><nav class="cb-chips cb-chips--types" aria-label="' . esc_attr__( 'Article type', 'cloudblogger' ) . '">';
+		$out .= '<a href="' . esc_url( $home ) . '"' . ( ( is_home() || is_front_page() ) && ! $cur_id ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All posts', 'cloudblogger' ) . '</a>';
+		foreach ( $cats as $c ) {
+			$out .= $chip( $c );
+		}
+		$out .= '</nav>';
+	}
+	if ( $tags && $max > 0 ) {
+		$top  = array_slice( $tags, 0, $max );
+		$rest = array_slice( $tags, $max );
+		$out .= '<p class="cb-topics__label">' . esc_html__( 'Topics', 'cloudblogger' ) . '</p><nav class="cb-chips cb-chips--topics" aria-label="' . esc_attr__( 'Topics', 'cloudblogger' ) . '">';
+		foreach ( $top as $t ) {
+			$out .= $chip( $t );
+		}
+		$out .= '</nav>';
+		if ( $rest ) {
+			usort( $rest, function ( $a, $b ) { return strcasecmp( $a->name, $b->name ); } );
+			$open = false;
+			foreach ( $rest as $t ) {
+				if ( $cur_id === (int) $t->term_id ) {
+					$open = true;
+				}
+			}
+			/* translators: %d: number of topics. */
+			$out .= '<details class="cb-topics__more"' . ( $open ? ' open' : '' ) . '><summary>' . esc_html( sprintf( __( 'All topics (%d more)', 'cloudblogger' ), count( $rest ) ) ) . '</summary><nav class="cb-chips cb-chips--all" aria-label="' . esc_attr__( 'All topics', 'cloudblogger' ) . '">';
+			foreach ( $rest as $t ) {
+				$out .= $chip( $t );
+			}
+			$out .= '</nav></details>';
+		}
+	}
+	return $out . '</div>';
+}
+
 function cb_render_like( $attrs, $content, $block ) {
 	$post = cb_block_post( $block );
 	if ( ! $post ) {
@@ -497,6 +563,7 @@ function cb_register_blocks() {
 	register_block_type( 'cloudblogger/random-posts', array_merge( $common, array( 'title' => __( 'Random picks', 'cloudblogger' ), 'category' => 'theme', 'attributes' => array( 'count' => array( 'type' => 'integer', 'default' => 3 ), 'pool' => array( 'type' => 'integer', 'default' => 12 ), 'anyAge' => array( 'type' => 'boolean', 'default' => false ) ), 'render_callback' => 'cb_render_random_posts' ) ) );
 	register_block_type( 'cloudblogger/share', array_merge( $common, array( 'title' => __( 'Share post', 'cloudblogger' ), 'category' => 'theme', 'render_callback' => 'cb_render_share' ) ) );
 	register_block_type( 'cloudblogger/like', array_merge( $common, array( 'title' => __( 'Like button', 'cloudblogger' ), 'category' => 'theme', 'render_callback' => 'cb_render_like' ) ) );
+	register_block_type( 'cloudblogger/topic-filter', array_merge( $common, array( 'title' => __( 'Topics filter', 'cloudblogger' ), 'category' => 'theme', 'attributes' => array( 'tags' => array( 'type' => 'integer', 'default' => 14 ) ), 'render_callback' => 'cb_render_topic_filter' ) ) );
 	register_block_type( 'cloudblogger/feedback', array_merge( $common, array( 'title' => __( 'Was this helpful?', 'cloudblogger' ), 'category' => 'theme', 'render_callback' => 'cb_render_feedback' ) ) );
 }
 add_action( 'init', 'cb_register_blocks' );

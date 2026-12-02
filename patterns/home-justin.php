@@ -3,7 +3,7 @@
  * Title: Just in
  * Slug: cloudblogger/home-justin
  * Categories: cloudblogger-home
- * Description: The latest posts in a large list, with topic chips on the left.
+ * Description: The latest posts in a numbered list, with search, article types and topics on the left.
  *
  * @package CloudBlogger
  */
@@ -15,16 +15,10 @@
 <h2 class="wp-block-heading cb-section-title">Just in</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"cb-justin__filter"} -->
-<p class="cb-justin__filter">Browse by topic</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:html -->
-<nav class="cb-chips" aria-label="Topics"><a href="/" aria-current="page">All posts</a><a href="/category/article/">Article</a><a href="/category/quick-post/">Quick post</a><a href="/category/tutorial/">Tutorial</a><a href="/category/ai/">AI</a><a href="/category/extension/">Extension</a><a href="/category/hacks/">Hacks</a><a href="/category/list/">List</a></nav>
-<!-- /wp:html --></div>
+<!-- wp:cloudblogger/topic-filter /--></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":21,"query":{"perPage":8,"pages":0,"offset":4,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"cb-postlist"} -->
+<!-- wp:query {"queryId":21,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"cb-postlist"} -->
 <div class="wp-block-query cb-postlist"><!-- wp:post-template -->
 <!-- wp:group {"className":"cb-row","layout":{"type":"default"}} -->
 <div class="wp-block-group cb-row"><!-- wp:post-featured-image {"isLink":true,"sizeSlug":"medium_large"} /-->

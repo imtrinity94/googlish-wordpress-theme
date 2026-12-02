@@ -1394,3 +1394,29 @@ h1 .cb-new, h2 .cb-new, h3 .cb-new { font-size: max(.62rem, .34em); }
 }
 /* Numbered pages: the list being swapped dims briefly. */
 .wp-block-query.is-paging .wp-block-post-template { opacity: .45; transition: opacity .15s ease; }
+
+/* ---------------- Topics filter: search, article types and topics beside a post list ---------------- */
+.cb-topics { display: grid; gap: .6rem; margin-top: 1.25rem; }
+.cb-topics__search input { width: 100%; box-sizing: border-box; height: 42px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--cb-line); background: var(--cb-surface); color: var(--cb-ink); font: inherit; font-size: .9375rem; }
+.cb-topics__search input:focus { outline: none; border-color: var(--cb-accent); box-shadow: 0 0 0 3px var(--cb-accent-soft); }
+.cb-topics__label { margin: .65rem 0 0 !important; font-size: .8125rem; font-weight: 500; color: var(--cb-muted); }
+.cb-chips__n { margin-left: .4em; font-size: .78em; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
+.cb-chips a[aria-current="page"] .cb-chips__n { color: inherit; opacity: .75; }
+.cb-topics__more summary { cursor: pointer; font-size: .875rem; color: var(--cb-accent-ink); padding: .25rem 0; list-style: none; }
+.cb-topics__more summary::-webkit-details-marker { display: none; }
+.cb-topics__more summary::after { content: " ▾"; }
+.cb-topics__more[open] summary::after { content: " ▴"; }
+.cb-topics__more .cb-chips { margin-top: .5rem; }
+/* Desktop: the side panel stays in view and scrolls on its own if it's taller than the screen. */
+@media (min-width: 961px) {
+	.cb-justin__side { max-height: calc(100vh - var(--cb-header-h) - 3rem); overflow-y: auto; scrollbar-width: thin; padding-right: .25rem; }
+}
+/* Phones and tablets: each chip group is one row you swipe sideways, so the posts stay near the top. */
+@media (max-width: 960px) {
+	.cb-topics .cb-chips--types, .cb-topics .cb-chips--topics { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .25rem; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+	.cb-topics .cb-chips--types::-webkit-scrollbar, .cb-topics .cb-chips--topics::-webkit-scrollbar { display: none; }
+	.cb-topics .cb-chips a { flex: 0 0 auto; }
+}
+/* Recent conversations on its own: full width, two columns of comments on wide screens. */
+.cb-talk--single { grid-template-columns: 1fr !important; }
+@media (min-width: 861px) { .cb-talk--single .cb-convo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.25rem; } .cb-talk--single .cb-convo > li { margin: 0 !important; } }

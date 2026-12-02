@@ -61,6 +61,7 @@
 	[
 		['cloudblogger/site-stats', __('Blog stats', 'cloudblogger'), 'chart-area'],
 		['cloudblogger/must-read', __('Must read', 'cloudblogger'), 'star-filled'],
+		['cloudblogger/topic-filter', __('Topics filter', 'cloudblogger'), 'tag'],
 		['cloudblogger/random-posts', __('Random picks', 'cloudblogger'), 'randomize'],
 		['cloudblogger/recent-comments', __('Recent conversations', 'cloudblogger'), 'admin-comments'],
 		['cloudblogger/share', __('Share post', 'cloudblogger'), 'share'],
