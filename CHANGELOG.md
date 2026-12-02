@@ -3,6 +3,13 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.15.0] - 2026-12-02
+
+### Changed
+- Home page leads with "Just in" and it is the only list of posts on the page. Removed from the home page: the featured story and the three cards under it (they repeated the newest posts), the Must read carousel, the tools cards and "From the archive" random picks. What remains below Just in: the compact author strip and Recent conversations (now full width, six comments in two columns). "Just in" starts from the newest post and shows 10 per page. The removed sections stay available as patterns.
+- Topic chips replaced by a **Topics filter** block (`cloudblogger/topic-filter`) beside "Just in" and on category, tag and archive pages: a search box, "Article type" (the site's categories, with post counts, newest-heavy first) and "Topics" (the 14 most-used tags, set with the `tags` attribute), with every other tag under "All topics". Built from the site's own categories and tags, so new ones appear on their own (the old chips were a fixed list). The current category or tag is highlighted, and "All topics" opens by itself when you're on one of those tags. On phones each group is a single row you swipe sideways, so the posts start near the top.
+- The "Explore topics" tag cloud is gone from the home page; its job moved into the Topics filter.
+
 ## [2.14.0] - 2026-12-02
 
 ### Changed

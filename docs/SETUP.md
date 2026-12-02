@@ -79,7 +79,9 @@ Keep it to about five short links. Under 1100px wide they collapse into a menu i
 | `badges_label` | Heading above the badges, e.g. "Certifications and honors" |
 | `badges` | Each has `name`, `issuer`, `url` (where to verify it) and `image` (a square image, 88 × 88 or larger). Use `[]` to hide the whole row. |
 
-### `tools`: the coloured cards on the home page
+### `tools`: coloured project cards (the "Tools" pattern)
+
+Since 2.15.0 these cards are not on the home page, which shows only your posts. To show them, add the **Tools I've built** pattern to any page (for example a Projects page) in the editor.
 
 | Field | What to put |
 | --- | --- |
@@ -104,19 +106,19 @@ You don't configure any of this. The theme reads it from your site.
 | On the page | Comes from |
 | --- | --- |
 | Site name in the footer and in "More from …" | **Settings → General → Site Title** |
-| Featured story, the three cards under it, "Just in" list | Your published posts, newest first |
+| "Just in" list on the home page | Your published posts, newest first |
 | Banners on cards and posts | Each post's **Featured image**. 1200 × 630 shape; upload at 2400 × 1260 for sharp screens. A post without one gets a soft gradient. |
 | Summary under titles and on cards | Each post's **Excerpt**. Write 30–40 words. |
 | Small label on cards, breadcrumb | The post's first **Category** |
-| Topic chips, "Explore topics" cloud, tags under posts | **Tags** and **Categories** |
-| "Must read" carousel | **Sticky posts** first (marked "Pick"), then the most-viewed posts of the last 90 days from Jetpack Stats |
+| Search, "Article type" and "Topics" beside post lists, tags under posts | **Categories** (article types, with post counts) and **Tags** (most used first; the rest under "All topics"). The default category is left out. |
+| "Must read" carousel (pattern, not on the home page by default) | **Sticky posts** first (marked "Pick"), then the most-viewed posts of the last 90 days from Jetpack Stats |
 | View counts on posts and in blog stats | Jetpack Stats |
 | Like count | The theme's Like button, plus any likes from Jetpack Likes |
 | Read time | Worked out from the post's word count |
 | Author name, picture and one-line role in the post byline | The post author's **profile** (Users → Profile: display name and Biographical Info) and Gravatar |
 | Comments, "Recent conversations" | WordPress comments. Readers without a picture get a friendly generated mascot. |
 | Blog stats (posts, views, comments, years) | Live counts from your site; "years" counts from your first post |
-| "From the archive" and "More from …" | Random posts, a fresh set on every page view |
+| "More from …" after each post | Random posts, a fresh set on every page view |
 | Table of contents | The post's **Heading 2** and **Heading 3** blocks |
 | Light and dark mode | The reader's device setting, plus the moon/sun button |
 

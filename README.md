@@ -39,20 +39,17 @@ To build locally: `./scripts/build.sh` (writes to `dist/`).
 
 The theme runs [cloudblogger.co.in](https://cloudblogger.co.in/). Have a look at:
 
-- [The home page](https://cloudblogger.co.in/): author spotlight, featured story, Must read, tools, Just in, community.
+- [The home page](https://cloudblogger.co.in/): Just in with search, article types and topics, the author strip and recent conversations.
 - [A post](https://cloudblogger.co.in/2026/10/27/resolving-typeerror-cannot-find-function-exec-in-orchestrator-9-1-1/): table of contents, code blocks, callouts, right panel, Like and feedback.
 - Toggle dark mode with the moon icon in the top bar, and try it on your phone.
 
 ## Features
 
-**Home page**
-- Featured story as a large split card, with the next three posts as cards below it.
-- Must read carousel: your sticky posts first, then the most-viewed posts of the last 90 days (Jetpack Stats).
-- Tools I've built: colourful cards for your own projects.
-- Just in: latest posts with topic chips and numbered pages that swap in place, no reload.
-- About the author: a compact strip below Just in (photo, name, role, social links), so the posts come first.
-- Community: recent conversations (commenters get a generated mascot avatar) beside a topics cloud.
-- From the archive: three random older posts, different on every view.
+**Home page** (posts first, one list)
+- Just in: the latest posts, with numbered pages that swap in place without a reload.
+- Beside it: a search box, article types (your categories, with post counts) and your most-used topics (tags), with every other topic one click away under "All topics". Built from your categories and tags automatically. The same panel sits beside category, tag and archive pages. On phones each group is one row you swipe sideways.
+- About the author: a compact strip below Just in (photo, name, role, social links).
+- Recent conversations: the latest reader comments, with generated mascot avatars.
 
 **Posts**
 - Hero band with breadcrumb, title, standfirst, date, updated date, read time and views, author and Share menu.
