@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.17.1] - 2026-12-02
+
+### Changed
+- "Meet the author": the portrait is now a smaller circle (140–180px wide, 150px on phones) instead of a tall 4:5 card, keeping its gradient ring. The face stays centred in the circle.
+
 ## [2.17.0] - 2026-12-02
 
 ### Added

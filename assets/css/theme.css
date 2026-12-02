@@ -1446,3 +1446,9 @@ a:hover > .cb-new--nav::after, a:focus-visible > .cb-new--nav::after, .wp-block-
 @keyframes cb-pill-shine { 0% { transform: translateX(-130%); } 60%, 100% { transform: translateX(130%); } }
 @keyframes cb-pill-shine-again { 0% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
 @media (prefers-reduced-motion: reduce) { .cb-new--nav::after { animation: none !important; } }
+
+/* Author portrait: a smaller circle instead of a tall 4:5 card. */
+.cb-portrait { width: clamp(140px, 13vw, 180px); aspect-ratio: 1; padding: 5px; border-radius: 50%; }
+.cb-portrait img { border-radius: 50%; object-position: 50% 18%; }
+.cb-portrait::after { inset: -12%; height: auto; }
+@media (max-width: 760px) { .cb-portrait { width: min(150px, 42vw); } }
