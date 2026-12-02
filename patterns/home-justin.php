@@ -18,7 +18,7 @@
 <!-- wp:cloudblogger/topic-filter /--></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":21,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"cb-postlist"} -->
+<!-- wp:query {"queryId":21,"query":{"perPage":10,"pages":0,"offset":1,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"cb-postlist"} -->
 <div class="wp-block-query cb-postlist"><!-- wp:post-template -->
 <!-- wp:group {"className":"cb-row","layout":{"type":"default"}} -->
 <div class="wp-block-group cb-row"><!-- wp:post-featured-image {"isLink":true,"sizeSlug":"medium_large"} /-->

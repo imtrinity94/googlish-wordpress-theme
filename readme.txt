@@ -1,5 +1,5 @@
 === Googlish ===
-Version: 2.15.1
+Version: 2.16.0
 Author: Mayank Goyal
 Requires at least: 6.5
 Requires PHP: 7.4

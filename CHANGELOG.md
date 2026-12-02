@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.16.0] - 2026-12-02
+
+### Added
+- Home page opens with a **Latest post spotlight**: only the newest post, as the large split card (banner, "Latest post" label, category, title, excerpt, date, read time, views, Read the post). "Just in" now starts from the second post, so nothing repeats. New pattern `cloudblogger/home-spotlight`.
+
 ## [2.15.1] - 2026-12-02
 
 ### Changed

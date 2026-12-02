@@ -1420,3 +1420,6 @@ h1 .cb-new, h2 .cb-new, h3 .cb-new { font-size: max(.62rem, .34em); }
 /* Recent conversations on its own: full width, two columns of comments on wide screens. */
 .cb-talk--single { grid-template-columns: 1fr !important; }
 @media (min-width: 861px) { .cb-talk--single .cb-convo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.25rem; } .cb-talk--single .cb-convo > li { margin: 0 !important; } }
+
+/* Home: latest post spotlight above "Just in" */
+.cb-feature__eyebrow { margin: 0 0 .5rem !important; font-size: .8125rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--cb-accent-ink); }
