@@ -690,18 +690,27 @@
 		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		var touched = {};
 
-		function keyOf(query) {
-			var a = query.querySelector('.wp-block-query-pagination a');
-			return a ? ((a.href.match(/[?&](query-\d+-page)=/) || [])[1] || '') : '';
-		}
+		// Each list's own page parameter (query-21-page), read once from any of its pager links:
+		// "Newer posts" on page 2 points to the plain address and carries none.
+		var keys = queries.map(function (q) {
+			var links = q.querySelectorAll('.wp-block-query-pagination a');
+			for (var i = 0; i < links.length; i++) {
+				var m = links[i].href.match(/[?&](query-\d+-page)=/);
+				if (m) { return m[1]; }
+			}
+			return '';
+		});
+		function keyOf(query) { return keys[queries.indexOf(query)] || ''; }
 		// The same list in a fetched page: matched by its query-N-page key, else by position.
 		function findQuery(d, query) {
 			var key = keyOf(query);
 			var all = Array.prototype.slice.call(d.querySelectorAll('.wp-block-query'));
 			if (key) {
 				for (var i = 0; i < all.length; i++) {
-					var a = all[i].querySelector('.wp-block-query-pagination a');
-					if (a && a.href.indexOf(key) !== -1 && all[i].querySelector('.wp-block-post-template')) { return all[i]; }
+					var links = all[i].querySelectorAll('.wp-block-query-pagination a');
+					for (var j = 0; j < links.length; j++) {
+						if (links[j].href.indexOf(key + '=') !== -1 && all[i].querySelector('.wp-block-post-template')) { return all[i]; }
+					}
 				}
 			}
 			var idx = queries.indexOf(query);
