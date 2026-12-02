@@ -3,6 +3,15 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.14.0] - 2026-12-02
+
+### Changed
+- Home page: the posts come first. "Meet the author" moved from the top of the page to below "Just in", as a compact strip: small photo, name, role and the social links as icon buttons. The bio, blog stats and badges are no longer on the home page. Works with the Googlish Personal plugin's author block unchanged.
+- Post lists ("Just in" on the home page, and category, tag, archive and search pages) use numbered pages again (Newer posts, 1 2 3 … , Explore more articles) instead of the "Load more" button. Clicking a page swaps the list in place without reloading, scrolls to the top of the list, and updates the address so the page can be shared or bookmarked. It doesn't add Back-button steps, because another script on WordPress.com sites reloads the page when Back lands on such an address. The page links are normal links, so search engines and visitors without JavaScript get ordinary pages.
+
+### Removed
+- The "Load more" button.
+
 ## [2.13.0] - 2026-12-01
 
 ### Added

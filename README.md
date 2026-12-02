@@ -46,11 +46,11 @@ The theme runs [cloudblogger.co.in](https://cloudblogger.co.in/). Have a look at
 ## Features
 
 **Home page**
-- Meet the author: photo, bio, live blog stats (posts, views, comments, years), social links, certifications as cards.
 - Featured story as a large split card, with the next three posts as cards below it.
 - Must read carousel: your sticky posts first, then the most-viewed posts of the last 90 days (Jetpack Stats).
 - Tools I've built: colourful cards for your own projects.
-- Just in: latest posts with topic chips and pagination.
+- Just in: latest posts with topic chips and numbered pages that swap in place, no reload.
+- About the author: a compact strip below Just in (photo, name, role, social links), so the posts come first.
 - Community: recent conversations (commenters get a generated mascot avatar) beside a topics cloud.
 - From the archive: three random older posts, different on every view.
 
