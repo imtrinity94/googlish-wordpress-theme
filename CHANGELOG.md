@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.16.3] - 2026-12-02
+
+### Changed
+- Read mode: large images were stretched to the full text column (about 1,300px on a laptop), past the size most screenshots are saved at, so they looked zoomed in and soft. They now show at 75% of the column, centred, never wider than 1,100px or than the picture itself, with a soft shadow and rounded corners. Captions are centred under them. Phones still use the full width. Small images keep their own size, and any image still opens full screen with zoom.
+
 ## [2.16.2] - 2026-12-02
 
 ### Fixed
