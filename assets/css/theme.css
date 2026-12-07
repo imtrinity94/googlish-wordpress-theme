@@ -427,7 +427,9 @@ h1, h2, h3, h4 { text-wrap: balance; color: var(--cb-ink); }
 .cb-standfirst, .cb-standfirst p { font-size: clamp(1.125rem, 1.6vw, 1.3125rem) !important; line-height: 1.55; color: var(--cb-ink-2); margin: 0 !important; max-width: 60ch; }
 .cb-byline { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.75rem !important; padding-top: 1.5rem; border-top: 1px solid var(--cb-line); }
 .cb-byline__who { display: flex; align-items: center; gap: .75rem; }
-.cb-byline__who .wp-block-avatar img { border-radius: 50%; }
+.cb-byline__who .wp-block-avatar img { border-radius: 50%; display: block; }
+.cb-byline > *, .cb-byline__who > *, .cb-byline__who > .wp-block-group > * { margin-block: 0 !important; }
+.cb-byline__who .wp-block-avatar { margin: 0 !important; line-height: 0; flex-shrink: 0; }
 .cb-byline__name { margin: 0; font-weight: 500; color: var(--cb-ink); font-size: .9375rem; }
 .cb-byline__name a { color: inherit; text-decoration: none; }
 .cb-byline__role { margin: 0; font-size: .8125rem; color: var(--cb-muted); }

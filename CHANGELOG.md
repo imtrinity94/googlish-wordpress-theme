@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.17.2] - 2026-12-07
+
+### Fixed
+- Post byline: the author photo, name and Share button now line up on one centre line. The page layout was adding a top margin to the name and the Share button, which pushed them below the photo.
+
 ## [2.17.1] - 2026-12-02
 
 ### Changed
