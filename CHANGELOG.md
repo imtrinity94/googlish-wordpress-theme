@@ -3,6 +3,11 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.17.3] - 2026-12-29
+
+### Fixed
+- Phones, read mode: the header no longer pushes the page sideways. Read mode adds the "Aa" text-settings button, which made the header wider than the screen. On screens up to 480px the header buttons are now 36px, and the search button steps aside while read mode is on (it comes back when you leave read mode). On screens up to 400px the wordmark is slightly smaller.
+
 ## [2.17.2] - 2026-12-07
 
 ### Fixed

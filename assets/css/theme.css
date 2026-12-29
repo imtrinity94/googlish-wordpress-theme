@@ -1454,3 +1454,12 @@ a:hover > .cb-new--nav::after, a:focus-visible > .cb-new--nav::after, .wp-block-
 .cb-portrait img { border-radius: 50%; object-position: 50% 18%; }
 .cb-portrait::after { inset: -12%; height: auto; }
 @media (max-width: 760px) { .cb-portrait { width: min(150px, 42vw); } }
+
+/* Phones: keep the header inside the screen when read mode adds the "Aa" button (2.17.3) */
+@media (max-width: 480px) {
+	.cb-header > .alignwide > .wp-block-group { min-width: 0; }
+	.cb-header .wp-block-group:has(> .cb-theme-toggle) { gap: 2px !important; flex-shrink: 0; }
+	.cb-icon-btn, .cb-theme-toggle, .cb-header .wp-block-search__button, .cb-header .wp-block-navigation__responsive-container-open { width: 36px; height: 36px; }
+	:root[data-read="on"] .cb-header .wp-block-search { display: none !important; }
+}
+@media (max-width: 400px) { .cb-wordmark { font-size: 1.15rem; } }
