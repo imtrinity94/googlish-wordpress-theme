@@ -3,6 +3,13 @@
 All notable changes to this theme. Versions follow [Semantic Versioning](https://semver.org/).
 The version lives in three places: `style.css` (Version), `functions.php` (`CB_THEME_VERSION`) and `readme.txt`.
 
+## [2.17.4] - 2026-12-29
+
+### Fixed
+- Phones: the CloudBlogger name no longer runs into the menu button. 2.17.3 let the name's box shrink, so on narrow phones with larger text it overlapped the menu. The name now keeps its full width and gets slightly smaller on very narrow screens.
+- Phones, read mode: the top bar now holds only the reading controls (name, "Aa", read mode, dark mode). Menu and search come back when read mode is off.
+- Phones, read mode: the post title uses the full width, with the cover image full width below it, instead of a narrow title column beside a small thumbnail.
+
 ## [2.17.3] - 2026-12-29
 
 ### Fixed
